@@ -46,6 +46,7 @@ const campo = "fecha";
 console.log(`Fecha: ${factura[campo]}`);
 
 // Añadir, modificar y borrar propiedades
+factura.vehiculo.kilometros= 178000;
 factura.unidades = 5;
 factura.pago = "Efectivo";
 factura.textoAdicional = "Revisar IVA";
@@ -58,6 +59,7 @@ pintarFicha("#ficha-principal", `Factura: ${factura.numero}`, {
   Fecha: factura.fecha,
   Vehículo: factura.vehiculo.modelo,
   Matrícula: factura.vehiculo.matricula,
+  Kilómetros: `${factura.vehiculo.kilometros} km`, 
   Concepto: factura.concepto,
   Horas: factura.horas,
   Precio: `${factura.valorHoras} ${configuracion.moneda}`,
@@ -76,8 +78,8 @@ console.log(copiaSuperficial.fecha === factura.fecha);
 //Creación de duplicado con structuredClone()
 const duplicado= structuredClone(factura);
 duplicado.numero= "Factura de Configuración de Centralita";
-duplicado.vehiculo.modelo= "Volkswagen 7 GTI";
-duplicado.vehiculo.matricula= "7223LTG";
+duplicado.vehiculo.kilometros= 180000;
+duplicado.fecha= "28/11/2026";
 
 console.log(factura.vehiculo.modelo);
 console.log(duplicado.vehiculo.modelo);
@@ -87,11 +89,15 @@ pintarFicha("#oferta", `Factura: ${duplicado.numero}`, {
     Fecha: duplicado.fecha,
     Vehículo: duplicado.vehiculo.modelo,
     Matrícula: duplicado.vehiculo.matricula,
+    Kilómetros: `${duplicado.vehiculo.kilometros} km`, 
     Concepto: duplicado.concepto,
     Horas: duplicado.horas,
     Precio: `${duplicado.valorHoras} ${configuracion.moneda}`,
     Importe: `${importe} ${configuracion.moneda}`,
 });
+//Actividad 1.3
+//Escribir objeto operaciones con método calcularBase(), calcularIva(), calcularTotal() con this
+
 
 
 
