@@ -10,6 +10,7 @@ import { pintarFicha, pintarTabla, mostrarEstado } from "./ui.js";
 console.log("app.js cargado correctamente");
 mostrarEstado("app.js cargado correctamente");
 
+//Actividad 1.1
 // Creación del objeto configuración
 const configuracion = Object.freeze({
   iva: 0.21,
@@ -62,3 +63,36 @@ pintarFicha("#ficha-principal", `Factura: ${factura.numero}`, {
   Precio: `${factura.valorHoras} ${configuracion.moneda}`,
   Importe: `${importe} ${configuracion.moneda}`,
 });
+//Actividad 1.2
+//Crear alias y comparar con factura
+const alias = factura;
+console.log(alias === factura);//true
+
+//Copia superficial
+const copiaSuperficial = { ...factura, numero: "Otro numero"};
+console.log(copiaSuperficial === factura);
+console.log(copiaSuperficial.fecha === factura.fecha);
+
+//Creación de duplicado con structuredClone()
+const duplicado= structuredClone(factura);
+duplicado.numero= "Factura de Configuración de Centralita";
+duplicado.vehiculo.modelo= "Volkswagen 7 GTI";
+duplicado.vehiculo.matricula= "7223LTG";
+
+console.log(factura.vehiculo.modelo);
+console.log(duplicado.vehiculo.modelo);
+
+//Mostrar duplicado con el metodo
+pintarFicha("#oferta", `Factura: ${duplicado.numero}`, {
+    Fecha: duplicado.fecha,
+    Vehículo: duplicado.vehiculo.modelo,
+    Matrícula: duplicado.vehiculo.matricula,
+    Concepto: duplicado.concepto,
+    Horas: duplicado.horas,
+    Precio: `${duplicado.valorHoras} ${configuracion.moneda}`,
+    Importe: `${importe} ${configuracion.moneda}`,
+});
+
+
+
+
